@@ -105,7 +105,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - **Controls (`ctl_vehicle`):** rows with no drug applied, so all targets are 0 → can be set to 0 by rule [verify].
 - **Validation split (most important):** the same drug repeats across rows (time × dose combinations) → **row-level splitting leaks**. Build folds by drug ID (`train_drug.csv`) [verify file name]. Combine multi-label stratification with drug-level grouping.
 - **Label imbalance:** many mechanisms have very few positives → check that positives are spread across folds.
-- **Links to CASMI:** drug-level splitting = the same principle as CASMI's structure-cluster split (lesson 3). Log-loss calibration = the relationship between BCE and the target metric (CASMI exercise 1).
+
 
 ## 9. Data and Environment Rules
 

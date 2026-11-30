@@ -1,0 +1,11 @@
+# Competition data must not be pushed (license)
+data/
+*.zip
+*.csv
+# Model weights / submissions
+models/
+*.pt
+*.pkl
+submission*.csv
+__pycache__/
+.ipynb_checkpoints/

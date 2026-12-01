@@ -64,13 +64,11 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ## 5. Project Purpose and Roles (highest priority)
 
-- **Goal:** the user's learning, not leaderboard rank. Specifically: (1) writing code independently, (2) judgment in experiment design and evaluation, (3) understanding of bio-ML domain knowledge.
-- **Competition:** Kaggle "Mechanisms of Action (MoA) Prediction" (2020, closed). Scores are checked via late submissions [verify that late submissions are accepted].
+- **Goal:** the user's learning, not leaderboard rank. Specifically: (1) judgment in experiment design and evaluation, (2) understanding of bio-ML domain knowledge.
+- **Competition:** Kaggle "Mechanisms of Action (MoA) Prediction" (2020, closed). Scores are checked via late submissions (confirmed accepted).
 - **Division of roles:**
-  - **The user writes the code.** Claude acts as reviewer and mentor.
-  - Claude writes code only when the user explicitly asks for an implementation. The default is hints, questions, and review.
-  - When the user is stuck, do not give the answer immediately. Escalate in this order: guiding question → hint → partial example → full answer (only on request).
-  - Exception: routine chores such as data loading or submission-file formatting may be written directly when the user asks.
+  - Claude writes the code. The user decides experiment design and reviews results.
+  - For conceptual questions, do not give the answer immediately. Escalate in this order: guiding question → hint → partial example → full answer (only on request).
 
 ## 6. Mentoring Approach
 

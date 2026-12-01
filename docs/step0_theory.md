@@ -21,7 +21,7 @@
 | 주최 | Laboratory for Innovation Science at Harvard (LISH) | [출처 4] |
 | 과제 | 다중 라벨 이진 분류 (라벨 상호배타 아님) | [출처 4] |
 | 기간 | 2020년 가을 (9~12월) | [미확인] |
-| 제출 | 코드 대회(노트북 제출, 인터넷 off) / late submission 가능 여부 | [미확인] |
+| 제출 | 코드 대회(노트북 제출, 인터넷 off) [미확인] / late submission 가능 [사용자 확인, 2026-12-01] |
 
 ---
 

@@ -111,3 +111,4 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Keep `data/`, model weights, and submission files in `.gitignore`.
 - Fix random seeds; record the seed and fold definition for every experiment.
 - After downloading data, first check and record row counts, column counts, and missing values (verify provenance — the CASMI dummy-test lesson).
+- Kaggle work (kernel push, status polling, output download, submissions) runs in a subagent, separate from the main session. The main session receives only the result numbers and errors.

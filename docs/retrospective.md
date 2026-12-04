@@ -1,6 +1,7 @@
 # MoA 회고 — 무엇을 배웠고 무엇을 가져갈까 (2026-12-03)
 
-> 1회차(Step 0~8)와 2회차(Step 10~13), 그리고 공개 노트북 비교를 마치고 정리한 문서. 세부 숫자는 `pass1_summary.md`, `pass2_summary.md`, 각 `stepN_*.md`에 있다.
+> 1회차(Step 0~8)와 2회차(Step 10~13), 그리고 공개 노트북 비교를 마치고 정리한 문서. 세부 숫자는 `pass1_summary.md`, `pass2_summary.md`, `public_notebooks_comparison.md`, 각 `stepN_*.md`에 있다.
+> **상태: MoA 종료 (2026-12-04).** 다음 과제는 Open Problems – Single-Cell Perturbations (SCP). 9~10절 참고
 > 표기: [사실] 실행 결과로 확인 / [가설] 검증하지 않은 해석
 
 ## 1. 최종 성적
@@ -63,3 +64,28 @@
 - nonscored 사전학습 → 미세조정은 Step 8의 결론을 바꿀까?
 - 공개 노트북과의 격차 0.0005 중 MLP 레시피의 몫은 얼마인가?
 - test에 빈출 약물이 실제로 있는가? (drug_id가 없어 직접 확인 불가. LB 비율로 간접 지지만 있음)
+
+## 9. 종료 결정과 다음 과제
+- 종료 근거: 최근 개선 폭이 작다(Step 12 0.00000, Step 13 −0.00005). 공개 노트북과의 격차(public LB ≈ 0.0005)는 주로 NN 공학 쪽이다 [가설]. 특성이 익명화돼 도메인 학습에 상한이 있다
+- 다음 과제: **Open Problems – Single-Cell Perturbations** (`open-problems-single-cell-perturbations`, 2023)
+  - 확인한 사실 (Kaggle API, 대회 페이지): 지표는 행 단위 RMSE의 평균. 출력은 (세포 유형, 화합물) 쌍마다 유전자 18,211개의 부호 있는 −log10 p-value. train은 T·NK 세포에 화합물 144개 전부, B·myeloid 세포에는 화합물 15개 + 대조군. test는 B·myeloid 세포 × 나머지 화합물 (public 50개 / private 79개). `submissionsDisabled=False` → late submission 가능으로 추정 (제출 페이지는 직접 확인하지 않음)
+  - 배울 것: 유전자 이름·세포 유형·화합물을 쓰는 도메인 학습 / "처음 보는 조합"을 흉내 내는 CV 설계 / 회귀와 고차원 출력 / public 50개에 과적합하는 위험 (shake-up이 있었다는 2차 출처 있음)
+  - 2순위 후보: Novozymes Enzyme Stability (test가 단일 효소. CV로 test를 흉내 낼 수 없는 경우)
+
+## 10. 새 repo로 옮길 것 (체크리스트)
+| 항목 | MoA에서 쓴 것 | SCP에서 바뀔 점 |
+|---|---|---|
+| CLAUDE.md §5~7, §9 | 역할 분담, 멘토링, 실험 프로토콜, 데이터 규칙 | 그대로 |
+| CLAUDE.md §8 도메인 노트 | MoA 전용 | SCP용으로 새로 작성. 시작할 때 데이터로 [verify] |
+| 데이터 검증 (Step 1) | 행·열·결측, 약물당 행 수 | (세포 유형 × 화합물) 표 채움 상태, 대조군, 행 수 |
+| CV 설계 (Step 2) | 약물 단위 + 빈출 약물은 행 단위 | test 조합을 흉내 내는 단위를 먼저 정한다 (아래 질문 1) |
+| 기준선 (Step 3) | prior = 엔트로피 H(π) | 회귀용 상수 기준선 (예: 평균 예측)으로 다시 정의 |
+| 결정 규칙 R1 | 폴드 5개 모두 개선 | 행 수가 적어 폴드 잡음이 크다 → 폴드 수와 규칙을 사전 등록 때 다시 정한다 |
+| LB 사용 | 기준 검증용 확인 제출 | 같음. public은 화합물 50개뿐이라 더 신뢰하기 어렵다 |
+| Kaggle 작업 | 서브에이전트, `www.kaggle.com/api/v1` (CLI 2.x는 api.kaggle.com이 막힘) | 같음 |
+
+## 11. 답하지 않은 확인 질문 (SCP 시작 때 다시 묻기)
+1. 행 단위 CV 0.0145인 공개 노트북이 우리 CV 0.01758보다 "실력이 좋다"고 말할 수 없는 이유 (한 문장)
+2. Step 6B에서 PCA는 효과가 없었는데, 공개 MLP는 PCA 성분을 원래 특성에 덧붙인다. LR과 MLP에서 이것이 다르게 작용할 수 있는 이유
+3. 회고 7절 규칙 1("한 개체가 몇 행인가부터 확인")이 왜 첫 단계여야 하는가
+4. SCP에서 test 조건(처음 보는 세포 유형 × 화합물 조합)을 흉내 내려면 valid를 무엇 단위로 떼어내야 하는가
